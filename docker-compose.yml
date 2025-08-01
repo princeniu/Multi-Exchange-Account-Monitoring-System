@@ -1,0 +1,19 @@
+name: exchange-monitor-system
+
+services:
+  exchange-monitor:
+    build: .
+    container_name: exchange-monitor
+    restart: unless-stopped
+    volumes:
+      - ./每日报告:/app/每日报告
+      - ./.env:/app/.env
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Shanghai
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3" 
